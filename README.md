@@ -1,7 +1,8 @@
 <div align="center">
-  <img src="./assets/header.png" alt="Kaimercer — Ayaan Khann, AI engineer. Build small. Measure everything." width="100%" />
-
-  **[ BUILD SMALL. MEASURE EVERYTHING. ]**
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/header-mobile.png" />
+    <img src="./assets/header.png" alt="Kaimercer — Ayaan, AI engineer. Build small. Measure everything." width="100%" />
+  </picture>
 
   Local-first AI systems · reproducible evals · open source
 
@@ -12,7 +13,7 @@
 
 ### `> whoami`
 
-I'm **Ayaan Khann**, an AI engineer in India. I build local LLM agents, retrieval systems, and MCP tools—and publish the evaluations, ablations, and failure modes alongside the code.
+I'm **Ayaan**, an AI engineer. I build local LLM agents, retrieval systems, and MCP tools—and publish the evaluations, ablations, and failure modes alongside the code.
 
 **Small models. Real systems. Published results.**
 

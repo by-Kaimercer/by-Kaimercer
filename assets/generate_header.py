@@ -44,7 +44,7 @@ text(WIDTH - 183, 12, "LOCAL-FIRST / OSS", 13, ACCENT)
 draw.rectangle((49, 66, 111, 128), outline=ACCENT, width=2)
 text(64, 77, "K", 36, ACCENT, True)
 text(130, 58, "KAIMERCER", 62, FG, True)
-text(132, 130, "AYAAN KHANN / AI ENGINEER", 17, MUTED)
+text(132, 130, "AYAAN / AI ENGINEER", 17, MUTED)
 text(49, 190, "BUILD SMALL. MEASURE EVERYTHING.", 27, ACCENT, True)
 text(50, 236, "Local LLM agents, RAG and MCP tools — with published results.", 17, FG)
 
@@ -67,3 +67,24 @@ text(WIDTH - 220, HEIGHT - 28, "OPEN TO AI ROLES ↗", 13, ACCENT)
 out = Path(__file__).with_name("header.png")
 image.save(out, optimize=True)
 print(f"Wrote {out} ({WIDTH}x{HEIGHT}, {out.stat().st_size:,} bytes)")
+
+# A separate mobile composition keeps the wordmark readable rather than
+# shrinking the desktop benchmark panel into decorative microtext.
+mobile = Image.new("RGB", (720, 240), BG)
+draw = ImageDraw.Draw(mobile)
+for x in range(40, 720, 40):
+    draw.line((x, 0, x, 240), fill="#111820", width=1)
+for y in range(40, 240, 40):
+    draw.line((0, y, 720, y), fill="#111820", width=1)
+draw.rectangle((0, 0, 6, 240), fill=ACCENT)
+draw.rectangle((32, 28, 82, 78), outline=ACCENT, width=2)
+text(45, 37, "K", 28, ACCENT, True)
+text(100, 20, "KAIMERCER", 43, FG, True)
+text(102, 72, "AYAAN / AI ENGINEER", 15, MUTED)
+text(33, 115, "BUILD SMALL. MEASURE EVERYTHING.", 23, ACCENT, True)
+text(34, 154, "Local LLM agents, RAG and MCP tools.", 18, FG)
+draw.line((34, 195, 686, 195), fill=LINE, width=1)
+text(34, 207, "LOCAL-FIRST / OPEN SOURCE", 13, MUTED)
+mobile_out = Path(__file__).with_name("header-mobile.png")
+mobile.save(mobile_out, optimize=True)
+print(f"Wrote {mobile_out} (720x240, {mobile_out.stat().st_size:,} bytes)")
